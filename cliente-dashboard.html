@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Conta | Salão da Mari</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff2fa3" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Cliente Salão da Mari</h2>
+    <nav>
+      <a href="#listaCliente">Meus agendamentos</a>
+      <a href="#novoAgendamentoCliente">Novo agendamento</a>
+      <a href="#notificacoesCliente">Notificações</a>
+      <a href="#avisosTempoReal">Avisos em tempo real</a>
+      <a href="index.html">Site principal</a>
+      <a href="#" id="btnSair">Sair</a>
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+    <div class="topo-painel">
+      <div>
+        <h1>Minha Área</h1>
+        <p id="clienteLogado">Carregando cliente...</p>
+      </div>
+    </div>
+
+
+
+    <section id="novoAgendamentoCliente" class="painel-card novo-agendamento-card">
+      <div class="topo-painel pequeno">
+        <div>
+          <h2>Novo agendamento</h2>
+          <p>Escolha o serviço, a data e o horário sem sair da sua área.</p>
+        </div>
+      </div>
+
+      <form class="form-agendamento-cliente" id="formAgendamentoCliente">
+        <div class="filtro-box">
+          <label for="clienteNomeAgendamento">Seu nome</label>
+          <input class="filtro" type="text" id="clienteNomeAgendamento" placeholder="Digite seu nome" autocomplete="name" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="clienteTelefoneAgendamento">Seu WhatsApp</label>
+          <input class="filtro" type="tel" id="clienteTelefoneAgendamento" placeholder="(46) 99999-9999" autocomplete="tel" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="clienteServicoAgendamento">Serviço</label>
+          <select class="filtro" id="clienteServicoAgendamento" required>
+            <option value="">Escolha o serviço</option>
+            <option value="Corte Feminino">Corte Feminino</option>
+            <option value="Escova Modelada">Escova Modelada</option>
+            <option value="Hidratação">Hidratação</option>
+            <option value="Coloração">Coloração</option>
+          </select>
+        </div>
+
+        <div class="filtro-box">
+          <label for="clienteProfissionalAgendamento">Profissional</label>
+          <select class="filtro" id="clienteProfissionalAgendamento" required>
+            <option value="Mari">Mari</option>
+          </select>
+        </div>
+
+        <div class="filtro-box">
+          <label for="clienteDataAgendamento">Data</label>
+          <input class="filtro" type="date" id="clienteDataAgendamento" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="clienteHoraAgendamento">Horário</label>
+          <select class="filtro" id="clienteHoraAgendamento" required>
+            <option value="">Escolha primeiro a data</option>
+          </select>
+        </div>
+
+        <div class="campo-largo area-botao-agendamento">
+          <button type="submit" class="btn-limpar">Confirmar agendamento</button>
+          <p id="mensagemAgendamentoCliente" class="mensagem-config"></p>
+        </div>
+      </form>
+    </section>
+
+
+    <section id="avisosTempoReal" class="painel-card avisos-gratis-card">
+      <div>
+        <h2>Avisos em tempo real</h2>
+        <p>Enquanto esta página estiver aberta, você recebe o aviso na hora quando a profissional confirmar, cancelar ou marcar como atendido.</p>
+        <small>Com o site fechado, a profissional pode te avisar pelo WhatsApp usando uma mensagem pronta.</small>
+      </div>
+      <button type="button" id="btnAtivarAvisosTempoReal" class="btn-limpar">Ativar aviso do navegador</button>
+      <p id="statusAvisosTempoReal" class="mensagem-config">Carregando status dos avisos...</p>
+    </section>
+
+    <section class="resumo-grid">
+      <div class="resumo-card"><span>Total</span><strong id="totalCliente">0</strong></div>
+      <div class="resumo-card"><span>Próximos</span><strong id="proximosCliente">0</strong></div>
+      <div class="resumo-card"><span>Confirmados/atendidos</span><strong id="atendidosCliente">0</strong></div>
+      <div class="resumo-card"><span>Cancelados</span><strong id="canceladosCliente">0</strong></div>
+    </section>
+
+    <section id="notificacoesCliente" class="notificacoes-box">
+      <h2>Notificações</h2>
+      <div id="listaNotificacoes"><p class="vazio">Nenhuma notificação no momento.</p></div>
+    </section>
+
+    <section>
+      <div class="topo-painel pequeno">
+        <div>
+          <h2>Meus agendamentos</h2>
+          <p>Acompanhe todos os seus horários marcados.</p>
+        </div>
+      </div>
+
+      <div id="listaCliente" class="lista-agendamentos">
+        <p class="vazio">Carregando seus agendamentos...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/cliente-dashboard.js"></script>
+  <script src="assets/js/agendamento-cliente.js"></script>
+</body>
+</html>

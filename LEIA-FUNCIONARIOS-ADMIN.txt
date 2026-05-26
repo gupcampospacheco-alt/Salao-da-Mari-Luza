@@ -1,0 +1,60 @@
+NOVA VERSÃO - ADMIN COM CADASTRO DE FUNCIONÁRIAS
+
+O que foi adicionado:
+
+1) No painel admin existe a aba "Funcionárias".
+
+Nessa aba você consegue cadastrar:
+- nome que aparece no site
+- e-mail de login
+- senha inicial
+- WhatsApp
+- cargo/especialidade
+- texto que aparece no site principal
+- horário de início e fim
+- intervalo dos horários
+- pausas/horários bloqueados
+- dias que não atende
+- se aparece no site principal
+- se permite agendamento
+
+2) Quando você cadastra uma funcionária:
+- cria a conta dela no Firebase Authentication
+- salva o perfil dela no Firestore em "profissionais"
+- salva compatibilidade em "barbeiros"
+- libera o login dela na Área da Profissional
+- faz o nome aparecer no agendamento
+- faz o nome aparecer na seção de profissionais do site principal, se a opção estiver marcada
+
+3) A funcionária NÃO vira admin.
+
+O cadastro sempre salva:
+admin: false
+tipo: "profissional"
+role: "profissional"
+
+Então ela entra apenas na agenda da profissional.
+
+4) Senhas
+
+A senha inicial é usada para criar o login no Authentication.
+Ela NÃO é salva no Firestore.
+Se precisar trocar a senha depois, use o botão "Enviar redefinição de senha" no painel admin.
+
+5) Regras do Firestore
+
+Para testar, seu Firestore precisa permitir gravação.
+Se estiver em modo teste, deve funcionar.
+Se der erro "permission-denied", vá em Firestore > Regras e confira se o admin pode escrever em:
+- profissionais
+- barbeiros
+- usuarios
+- agendamentos
+
+6) Importante sobre admin único
+
+As funcionárias cadastradas por essa aba não entram no painel admin.
+Só entra no admin quem estiver configurado como admin no arquivo:
+assets/js/firebase-config.js
+
+ou na coleção "admins" do Firestore.

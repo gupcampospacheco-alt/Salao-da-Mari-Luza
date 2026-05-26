@@ -1,0 +1,25 @@
+Correção feita nesta versão:
+
+1. A tela Personalizar horários da profissional agora salva os horários da Mari/funcionária em:
+   - profissionais/{email_formatado}
+   - barbeiros/{email_formatado}
+   - profissionais/{uid}
+   - barbeiros/{uid}
+   - usuarios/{uid}
+
+2. Se a Mari for admin, salvar os horários na área da profissional NÃO remove mais o acesso dela ao painel admin.
+
+3. O agendamento do cliente passa a ler os horários salvos nas coleções profissionais/barbeiros.
+
+4. Depois de trocar os horários, atualize o site com Ctrl + F5 para limpar cache.
+
+Se der erro ao salvar, confira as regras do Firestore. Para teste, use temporariamente:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Dona | Salão da Mari</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff2fa3" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Admin Salão da Mari</h2>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#funcionarios">Funcionárias</a>
+      <a href="#listaAdmin">Agendamentos</a>
+      <a href="index.html">Site principal</a>
+      <a href="#" id="btnSair">Sair</a>
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+    <div class="topo-painel" id="dashboard">
+      <div>
+        <h1>Painel da Dona</h1>
+        <p id="adminLogado">Carregando administrador...</p>
+      </div>
+
+      <div class="filtro-box filtro-admin">
+        <label for="filtroBarbeiro">Profissional</label>
+        <select id="filtroBarbeiro" class="filtro">
+          <option value="todos">Todas as profissionais</option>
+          <option value="Mari">Mari</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="resumo-grid">
+      <div class="resumo-card"><span>Faturamento</span><strong id="faturamentoAdmin">R$ 0</strong></div>
+      <div class="resumo-card"><span>Total</span><strong id="totalAgendamentos">0</strong></div>
+      <div class="resumo-card"><span>Clientes únicos</span><strong id="clientesUnicos">0</strong></div>
+      <div class="resumo-card"><span>Hoje</span><strong id="agendamentosHoje">0</strong></div>
+    </section>
+
+    <section id="funcionarios" class="painel-card config-agenda">
+      <div class="topo-painel pequeno">
+        <div>
+          <h2>Adicionar nova funcionária</h2>
+          <p>Crie o login da profissional, cadastre os horários e faça o nome aparecer no agendamento e no site principal.</p>
+        </div>
+      </div>
+
+      <form id="formFuncionario" class="form-config">
+        <input type="hidden" id="funcionarioModoEdicao" value="novo" />
+        <input type="hidden" id="funcionarioEmailOriginal" value="" />
+
+        <div class="filtro-box">
+          <label for="funcionarioNome">Nome que aparece no site</label>
+          <input type="text" id="funcionarioNome" class="filtro" placeholder="Ex: Júlia" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioEmail">E-mail de login</label>
+          <input type="email" id="funcionarioEmail" class="filtro" placeholder="funcionaria@email.com" autocomplete="off" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioSenha">Senha inicial</label>
+          <input type="password" id="funcionarioSenha" class="filtro" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+          <small>Para nova conta, preencha a senha. Para editar funcionária existente, pode deixar em branco.</small>
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioTelefone">WhatsApp</label>
+          <input type="tel" id="funcionarioTelefone" class="filtro" placeholder="(46) 99999-9999" autocomplete="off" />
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioCargo">Cargo/especialidade curta</label>
+          <input type="text" id="funcionarioCargo" class="filtro" placeholder="Ex: Cabeleireira e colorista" />
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioHoraInicio">Início do atendimento</label>
+          <input type="time" id="funcionarioHoraInicio" class="filtro" value="09:00" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioHoraFim">Fim do atendimento</label>
+          <input type="time" id="funcionarioHoraFim" class="filtro" value="18:00" required />
+        </div>
+
+        <div class="filtro-box">
+          <label for="funcionarioIntervalo">Intervalo entre horários</label>
+          <select id="funcionarioIntervalo" class="filtro" required>
+            <option value="30">30 minutos</option>
+            <option value="45">45 minutos</option>
+            <option value="60" selected>1 hora</option>
+            <option value="90">1h30</option>
+          </select>
+        </div>
+
+        <div class="filtro-box campo-largo">
+          <label for="funcionarioBio">Texto que aparece no site principal</label>
+          <textarea id="funcionarioBio" class="filtro textarea" rows="3" placeholder="Ex: Especialista em cortes, escovas, hidratações e coloração."></textarea>
+        </div>
+
+        <div class="filtro-box campo-largo">
+          <label for="funcionarioBloqueios">Horários bloqueados/pausas</label>
+          <textarea id="funcionarioBloqueios" class="filtro textarea" rows="2" placeholder="Ex: 12:00, 15:30"></textarea>
+          <small>Separe por vírgula, espaço ou linha. Esses horários não aparecem para agendamento.</small>
+        </div>
+
+        <div class="campo-largo">
+          <label class="label-checks">Dias que não atende</label>
+          <div class="checks-dias">
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="0" checked /> Dom</label>
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="1" /> Seg</label>
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="2" /> Ter</label>
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="3" /> Qua</label>
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="4" /> Qui</label>
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="5" /> Sex</label>
+            <label><input type="checkbox" name="funcionarioDiasFechados" value="6" /> Sáb</label>
+          </div>
+        </div>
+
+        <div class="campo-largo checks-dias checks-opcoes-funcionario">
+          <label><input type="checkbox" id="funcionarioMostrarSite" checked /> Mostrar no site principal</label>
+          <label><input type="checkbox" id="funcionarioAtivo" checked /> Permitir agendamentos</label>
+        </div>
+
+        <div class="campo-largo card-acoes">
+          <button type="submit" class="btn-limpar" id="btnSalvarFuncionario">Criar funcionária</button>
+          <button type="button" class="btn-acao btn-modal-secundario" id="btnCancelarEdicaoFuncionario">Cancelar edição</button>
+        </div>
+
+        <p id="mensagemFuncionario" class="campo-largo vazio mensagem-config" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="painel-card">
+      <div class="topo-painel pequeno">
+        <div>
+          <h2>Funcionárias cadastradas</h2>
+          <p>Esses nomes aparecem no agendamento e, se estiver marcado, também no site principal.</p>
+        </div>
+      </div>
+
+      <div id="listaFuncionarios" class="lista-agendamentos">
+        <p class="vazio">Carregando funcionárias...</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="topo-painel pequeno">
+        <div>
+          <h2>Todos os agendamentos</h2>
+          <p>Visualize a agenda completa do salão.</p>
+        </div>
+      </div>
+
+      <div id="listaAdmin" class="lista-agendamentos">
+        <p class="vazio">Carregando agendamentos...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/painel-admin.js"></script>
+</body>
+</html>

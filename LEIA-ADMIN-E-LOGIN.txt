@@ -1,0 +1,37 @@
+CONFIGURAÇÃO DO ADMIN E LOGIN PERSISTENTE
+
+1) LOGIN PERSISTENTE
+Já foi configurado no código.
+Cliente, profissional e admin ficam logados no mesmo celular/notebook até clicarem em "Sair".
+
+2) ADMIN ÚNICO
+Para só a Mari conseguir entrar no painel admin, abra:
+
+assets/js/firebase-config.js
+
+Procure esta parte:
+
+window.SALAO_ADMIN_EMAILS = [
+  "COLOQUE_O_EMAIL_DA_MARI_AQUI"
+];
+
+Troque pelo e-mail EXATO da Mari criado no Firebase Authentication.
+Exemplo:
+
+window.SALAO_ADMIN_EMAILS = [
+  "mari@gmail.com"
+];
+
+3) FUNCIONÁRIAS
+Logo abaixo, coloque os e-mails das profissionais que podem entrar apenas no painel da profissional:
+
+window.SALAO_PROFISSIONAIS_EMAILS = [
+  "mari@gmail.com",
+  "funcionaria1@gmail.com",
+  "funcionaria2@gmail.com"
+];
+
+As funcionárias conseguem abrir a agenda da profissional, mas não conseguem abrir o painel admin.
+
+4) IMPORTANTE
+Se deixar COLOQUE_O_EMAIL_DA_MARI_AQUI sem trocar, ninguém entra no admin pelo código.

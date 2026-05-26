@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salão da Mari | Beleza, cuidado e autoestima</title>
+  <meta name="description" content="Agende seu horário no Salão da Mari. Cortes, escovas, hidratação, coloração e atendimento moderno." />
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff2fa3" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <header class="topo">
+    <a href="#inicio" class="logo">Salão da <span>Mari</span></a>
+
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#equipe">Profissionais</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#agendamento">Agendamento</a>
+      <a href="#contato">Contato</a>
+      <a href="cliente-login.html" class="btn-menu">Área da Cliente</a>
+      <a href="login.html" class="btn-menu btn-menu-outline">Área da Profissional</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <p class="destaque">Beleza moderna. Atendimento com carinho.</p>
+        <h1>Seu novo visual começa aqui.</h1>
+        <p>
+          Agende online, escolha a profissional, acompanhe seu horário e tenha uma
+          experiência mais bonita, organizada e prática no salão.
+        </p>
+        <div class="hero-botoes">
+          <a href="#agendamento" class="btn-principal">Agendar agora</a>
+          <a href="https://wa.me/5546999999999" target="_blank" rel="noopener" class="btn-secundario">Chamar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Destaques do salão">
+        <span>✨</span>
+        <h2>Agenda online</h2>
+        <p>Mais rapidez para marcar cortes, escovas, hidratações e transformações.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="servicos">
+      <div class="titulo-secao">
+        <p>Nossos serviços</p>
+        <h2>Cuidados para realçar sua beleza</h2>
+      </div>
+
+      <div class="cards-servicos">
+        <article class="card">
+          <h3>Corte Feminino</h3>
+          <p>Corte moderno, acabamento delicado e orientação para o seu tipo de cabelo.</p>
+          <span>R$ 60</span>
+        </article>
+
+        <article class="card">
+          <h3>Escova Modelada</h3>
+          <p>Finalização elegante para sair do salão pronta para qualquer ocasião.</p>
+          <span>R$ 45</span>
+        </article>
+
+        <article class="card">
+          <h3>Hidratação</h3>
+          <p>Tratamento para brilho, maciez e recuperação dos fios.</p>
+          <span>R$ 80</span>
+        </article>
+
+        <article class="card">
+          <h3>Coloração</h3>
+          <p>Transformação de cor com cuidado, teste e acabamento profissional.</p>
+          <span>A partir de R$ 120</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao escura" id="equipe">
+      <div class="titulo-secao">
+        <p>Equipe</p>
+        <h2>Escolha sua profissional</h2>
+      </div>
+
+      <div class="cards-equipe cards-equipe-unica" id="cardsEquipe">
+        <article class="card-equipe card-equipe-destaque">
+          <div class="foto">MA</div>
+          <h3>Mari</h3>
+          <p>Cortes femininos, escovas, hidratações, coloração e cuidados para realçar a autoestima.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao" id="galeria">
+      <div class="titulo-secao">
+        <p>Resultados</p>
+        <h2>Transformações que inspiram</h2>
+      </div>
+
+      <div class="galeria-grid">
+        <div class="galeria-item">Corte moderno</div>
+        <div class="galeria-item">Escova modelada</div>
+        <div class="galeria-item">Hidratação</div>
+        <div class="galeria-item">Coloração</div>
+      </div>
+    </section>
+
+    <section class="secao escura" id="agendamento">
+      <div class="titulo-secao">
+        <p>Agende online</p>
+        <h2>Marque seu horário</h2>
+      </div>
+
+      <form class="form-agendamento" id="formAgendamento">
+        <input type="text" id="nome" placeholder="Seu nome" autocomplete="name" required />
+        <input type="tel" id="telefone" placeholder="Seu WhatsApp" autocomplete="tel" required />
+
+        <select id="servico" required>
+          <option value="">Escolha o serviço</option>
+          <option value="Corte Feminino">Corte Feminino</option>
+          <option value="Escova Modelada">Escova Modelada</option>
+          <option value="Hidratação">Hidratação</option>
+          <option value="Coloração">Coloração</option>
+        </select>
+
+        <select id="barbeiro" required>
+          <option value="">Escolha a profissional</option>
+          <option value="Mari">Mari</option>
+        </select>
+
+        <input type="date" id="data" required />
+
+        <select id="hora" required>
+          <option value="">Escolha primeiro a data e a profissional</option>
+        </select>
+
+        <button type="submit" class="btn-principal">Confirmar agendamento</button>
+      </form>
+
+      <p id="mensagemAgendamento" class="mensagem" aria-live="polite"></p>
+    </section>
+
+    <section class="secao" id="contato">
+      <div class="titulo-secao">
+        <p>Contato</p>
+        <h2>Fale com a gente</h2>
+      </div>
+
+      <div class="contato-box">
+        <p><strong>Endereço:</strong> Rua Exemplo, 123 - Pato Branco/PR</p>
+        <p><strong>WhatsApp:</strong> (46) 99999-9999</p>
+        <p><strong>Instagram:</strong> @salaodamari</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Salão da Mari - Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
